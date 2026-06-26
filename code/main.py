@@ -1,11 +1,28 @@
 import pygame
 
+from pathlib import Path
+
 from code.Const import *
 from code.Parallax import Parallax
 from code.Player import Player
 from code.Ground import Ground
 
 pygame.init()
+
+pygame.mixer.init()
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+sounds_folder = BASE_DIR / "assets" / "sounds"
+
+music_files = list(sounds_folder.glob("*Paparazzi*"))
+
+if music_files:
+    pygame.mixer.music.load(music_files[0])
+    pygame.mixer.music.set_volume(0.40)
+    pygame.mixer.music.play(-1)
+else:
+    print("Música do Paparazzi não encontrada na pasta assets/sounds.")
 
 screen = pygame.display.set_mode(
     (WIN_WIDTH, WIN_HEIGHT)
